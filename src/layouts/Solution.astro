@@ -1,0 +1,44 @@
+---
+import Page from './Page.astro';
+
+interface Props {
+  title: string;
+  kicker: string;
+  lede: string;
+  description?: string;
+  features: { title: string; body: string }[];
+  scenario: { title: string; body: string[] };
+  useCases: string[];
+  starter: string;
+}
+
+const { title, kicker, lede, description, features, scenario, useCases, starter } = Astro.props;
+---
+<Page title={title} kicker={kicker} lede={lede} description={description}>
+  <div class="solution-features">
+    {features.map((f) => (
+      <div class="solution-feature">
+        <h3>{f.title}</h3>
+        <p>{f.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <section class="prose mt-xl">
+    <h2>{scenario.title}</h2>
+    {scenario.body.map((p) => <p>{p}</p>)}
+
+    <h2>Common uses</h2>
+    <ul>
+      {useCases.map((u) => <li>{u}</li>)}
+    </ul>
+
+    <h2>Getting started</h2>
+    <p>{starter}</p>
+    <p>
+      Everything on this page is part of the Curos concept project. There is no real program, and the
+      scenarios above are illustrations of how a free, non-profit assistant could serve each audience.
+    </p>
+    <a class="back-link" href="/solutions">← Back to solutions</a>
+  </section>
+</Page>

@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title === 'Home' ? `${site.name} — AI, built by a non-profit` : `${title} — ${site.name}`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description ?? 'Ichnus is a free AI assistant built by Curos, a non-profit AI organization. No shareholders, no ads — just useful, honest AI.'}>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%231B1A17' d='M20 40c-3 0-5.5-2.6-5.5-6s2.5-6 5.5-6c1 0 2 .3 2.8.8C24.3 25 27.8 22 32 22s7.7 3 9.2 6.8c.8-.5 1.8-.8 2.8-.8 3 0 5.5 2.6 5.5 6s-2.5 6-5.5 6c-1 0-2-.3-2.8-.8C39.7 39 36.2 42 32 42s-7.7-3-9.2-6.8c-.8.5-1.8.8-2.8.8z'/%3E%3C/svg%3E">
+  <script is:inline>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      if (stored === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Nav />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <script>
+    const navEl = document.querySelector('.nav');
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (navToggle && navEl && navLinks) {
+      navToggle.addEventListener('click', function () {
+        const isOpen = navEl.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      navLinks.addEventListener('click', function (e) {
+        const target = e.target as HTMLElement;
+        if (target.tagName === 'A') {
+          navEl.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+      const syncPressed = () => {
+        themeToggle.setAttribute('aria-pressed', String(document.documentElement.getAttribute('data-theme') === 'dark'));
+      };
+      syncPressed();
+      themeToggle.addEventListener('click', function () {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+        }
+        syncPressed();
+      });
+    }
+  </script>
+</body>
+</html>

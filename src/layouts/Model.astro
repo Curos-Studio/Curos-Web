@@ -1,0 +1,116 @@
+---
+import Base from './Base.astro';
+import type { Model } from '../data/models';
+
+interface Props {
+  model: Model;
+  description?: string;
+}
+
+const { model, description } = Astro.props;
+---
+<Base title={model.name} description={description}>
+  <nav class="breadcrumbs breadcrumbs--narrow" aria-label="Breadcrumb">
+    <a href="/models">Models</a>
+    <span class="sep">/</span>
+    <span>{model.name}</span>
+  </nav>
+
+  <div class="page page--narrow">
+    <header class="page-header">
+      <p class="page-kicker">{model.tier} tier</p>
+      <h1 class="page-title">{model.name}</h1>
+      <p class="page-lede">{model.tagline} {model.desc}</p>
+      <p class="page-meta">
+        <span>{model.version}</span>
+        <span>Released {model.released}</span>
+        <span>{model.contextWindow} context</span>
+      </p>
+    </header>
+
+    <section class="prose">
+      <h2>Best for</h2>
+      <ul>
+        {model.bestFor.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h2>Why this tier exists</h2>
+      {model.whyThisTier.map((p) => <p>{p}</p>)}
+
+      <h2>Benchmarks</h2>
+      <p>
+        Scores on public benchmarks and two internal evaluations. Figures are illustrative — see the note
+        below.
+      </p>
+    </section>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Evaluation</th>
+            <th>{model.name}</th>
+            <th>Krus</th>
+            <th>Mantus</th>
+            <th>Corus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {model.benchmarks.map((row) => (
+            <tr class={row.name.startsWith('OversightQA') || row.name.startsWith('Curos-Helpfulness') ? 'hl' : ''}>
+              <td>{row.name}{row.name.startsWith('OversightQA') || row.name.startsWith('Curos-Helpfulness') ? ' (ours)' : ''}</td>
+              <td class="num">{model.slug === 'krus' ? row.krus : model.slug === 'mantus' ? row.mantus : row.corus}</td>
+              <td class="num">{row.krus}</td>
+              <td class="num">{row.mantus}</td>
+              <td class="num">{row.corus}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="data-note">
+      Benchmark scores are illustrative and invented for this concept project. Curos is not a real
+      organization and these are not measurements of a real model.
+    </p>
+
+    <section class="prose">
+      <h2>Model card</h2>
+      <p>
+        The sections below mirror the model-card format we publish for every release. For {model.name},
+        the release report is published alongside the evaluation suite it passed.
+      </p>
+      <h3>Overview</h3>
+      <ul>
+        <li><strong>Version:</strong> {model.version}, released {model.released}</li>
+        <li><strong>Context window:</strong> {model.contextWindow}</li>
+        <li><strong>Availability:</strong> available to all Ichnus users, free of charge</li>
+        <li><strong>Safety classification:</strong> consumer general-purpose assistant, not for high-stakes uses without review</li>
+      </ul>
+      <h3>Training and data</h3>
+      <p>
+        {model.name} was trained on a curated corpus, with a strong emphasis on removing low-quality and
+        duplicated data. We publish an outline of our data practices in the <a href="/docs/models">model
+        documentation</a> and the details behind each release in its evaluation report.
+      </p>
+      <h3>Known limitations</h3>
+      <ul>
+        <li>May confidently answer outside its knowledge — we are working on honesty, not pretending it is solved</li>
+        <li>Not a substitute for professional advice in medicine, law, or finance</li>
+        <li>Can produce plausible but wrong code; always review generated code</li>
+      </ul>
+      <h3>Safety evaluations</h3>
+      <p>
+        Before release, {model.name} passed our full evaluation suite — capability, safety, honesty, and
+        red-teaming — as reviewed by the Safety &amp; Evaluations Committee. The public report lists what
+        we tested, what we found, and what we did not test. See <a href="/safety/evaluations">our approach
+        to evaluations</a> for how the suite works.
+      </p>
+      <h3>Where to use it</h3>
+      <ul>
+        {model.specs.map((spec) => <li>{spec}</li>)}
+      </ul>
+    </section>
+
+    <a class="back-link" href="/models">All models →</a>
+  </div>
+</Base>

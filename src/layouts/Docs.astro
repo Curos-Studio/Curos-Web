@@ -1,0 +1,71 @@
+---
+import Base from './Base.astro';
+import { formatDate } from '../lib/format';
+
+interface DocEntry { slug: string; data: { title: string; section: string } }
+interface Props {
+  title: string;
+  section: string;
+  updated?: Date;
+  description?: string;
+  allDocs: DocEntry[];
+  currentSlug: string;
+}
+
+const { title, section, updated, description, allDocs, currentSlug } = Astro.props;
+
+const groups = allDocs.reduce<Record<string, DocEntry[]>>((acc, entry) => {
+  const s = entry.data.section;
+  (acc[s] ??= []).push(entry);
+  return acc;
+}, {});
+const groupOrder = ['Start here', 'Guides', 'Reference', 'Legal', 'Community'];
+---
+<Base title={title} description={description}>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/docs">Documentation</a>
+    <span class="sep">/</span>
+    <span>{title}</span>
+  </nav>
+
+  <div class="page">
+    <div class="content-grid">
+      <div>
+        <header class="page-header">
+          <p class="page-kicker">{section}</p>
+          <h1 class="page-title">{title}</h1>
+          {updated && <p class="page-meta"><span>Updated {formatDate(updated)}</span></p>}
+        </header>
+
+        <div class="prose mt-xl">
+          <slot />
+        </div>
+      </div>
+
+      <aside class="aside" aria-label="Documentation">
+        {groupOrder.map((group) => {
+          const entries = groups[group];
+          if (!entries) return null;
+          return (
+            <div class="aside-group">
+              <h4>{group}</h4>
+              <ul>
+                {entries.map((entry) => (
+                  <li>
+                    <a
+                      href={`/docs/${entry.slug}`}
+                      aria-current={entry.slug === currentSlug ? 'page' : undefined}
+                    >
+                      {entry.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+        <p class="aside-note">Ichnus documentation is a work of fiction and part of the Curos concept project. Nothing here describes a real product.</p>
+      </aside>
+    </div>
+  </div>
+</Base>

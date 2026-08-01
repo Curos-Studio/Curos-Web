@@ -1,0 +1,72 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getCollection } from 'astro:content';
+import { formatDateShort } from '../../lib/format';
+
+const papers = (await getCollection('research')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const categories = ['Interpretability', 'Alignment', 'Evaluations', 'Reasoning', 'Multi-agent', 'Efficiency'];
+---
+<Page
+  title="Research"
+  kicker="Research"
+  lede="Curos is a research organization first. This is where we publish what we learn about how models work, how to align them, how to test them, and how to run them affordably — in the open, for anyone to read."
+  description="The research agenda at Curos: interpretability, alignment, evaluations, reasoning, multi-agent systems, and efficiency. Concept project."
+>
+  <section class="prose">
+    <p>
+      Every paper here went through internal review and is published openly. Papers are grouped below by
+      research area. Each paper lists its authors, its abstract, and its references — and each one is
+      fictional, like everything else on this site.
+    </p>
+    <p>
+      Six areas make up the agenda. <strong>Interpretability</strong> asks what a model is actually doing
+      internally, not just what it outputs. <strong>Alignment</strong> and <strong>evaluations</strong> ask
+      whether it does what we intend and how we'd know if it didn't. <strong>Reasoning</strong> covers how
+      models plan and solve multi-step problems, <strong>multi-agent</strong> work covers what happens when
+      several models coordinate, and <strong>efficiency</strong> is the unglamorous work of making all of it
+      cheap enough to give away for free.
+    </p>
+  </section>
+
+  {categories.map((category) => {
+    const inCategory = papers.filter((p) => p.data.category === category);
+    if (inCategory.length === 0) return null;
+    return (
+      <section id={category.toLowerCase()} class="mt-xl">
+        <h2 class="section-title section-title--sm">{category}</h2>
+        <div class="card-grid">
+          {inCategory.map((paper) => (
+            <a class="link-card" href={`/research/${paper.id}`}>
+              <p class="card-meta">
+                <span>{formatDateShort(paper.data.date)}</span>
+                <span>{paper.data.authors.length} author{paper.data.authors.length === 1 ? '' : 's'}</span>
+              </p>
+              <h3>{paper.data.title}</h3>
+              <p>{paper.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="prose mt-xl">
+    <h2>How our research works</h2>
+    <p>
+      Research at Curos is driven by questions that come from our product and our commitments: how do we
+      test models honestly, how do we explain their behavior, how do we keep them affordable? Papers are
+      reviewed internally, and methods are shared openly so other organizations can verify or build on them.
+    </p>
+    <p>
+      Most papers start as an internal question raised by the evaluations or interpretability teams during a
+      model's release cycle — something a benchmark couldn't explain, or a behavior nobody had a good account
+      of. A small group works the question, writes it up whether the result is positive or not, and it goes
+      through internal review before publication. We do not hold back negative results; a method that didn't
+      work is often as useful to publish as one that did.
+    </p>
+    <p>
+      If you are a researcher, see the <a href="/solutions/researchers">researchers page</a> for how to work
+      with our tooling and evaluation suite.
+    </p>
+  </section>
+</Page>

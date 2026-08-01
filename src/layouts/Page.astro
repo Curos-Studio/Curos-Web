@@ -1,0 +1,41 @@
+---
+import Base from './Base.astro';
+
+interface Crumb { label: string; href?: string }
+interface Props {
+  title: string;
+  description?: string;
+  lede?: string;
+  kicker?: string;
+  breadcrumbs?: Crumb[];
+  meta?: string[];
+  narrow?: boolean;
+}
+
+const { title, description, lede, kicker, breadcrumbs, meta, narrow } = Astro.props;
+---
+<Base title={title} description={description}>
+  {breadcrumbs && (
+    <nav class={`breadcrumbs ${narrow ? 'breadcrumbs--narrow' : ''}`} aria-label="Breadcrumb">
+      {breadcrumbs.map((crumb, i) => (
+        <Fragment>
+          {i > 0 && <span class="sep">/</span>}
+          {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
+        </Fragment>
+      ))}
+    </nav>
+  )}
+  <div class={`page ${narrow ? 'page--narrow' : ''}`}>
+    <header class="page-header">
+      {kicker && <p class="page-kicker">{kicker}</p>}
+      <h1 class="page-title">{title}</h1>
+      {lede && <p class="page-lede">{lede}</p>}
+      {meta && meta.length > 0 && (
+        <p class="page-meta">
+          {meta.map((m) => <span>{m}</span>)}
+        </p>
+      )}
+    </header>
+    <slot />
+  </div>
+</Base>

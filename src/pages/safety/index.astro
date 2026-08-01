@@ -1,0 +1,72 @@
+---
+import Page from '../../layouts/Page.astro';
+---
+<Page
+  title="Safety at Curos"
+  kicker="Safety"
+  lede="We build a product people can trust, which means we spend a large share of our effort on the boring parts: measuring behavior, checking our work, and making it possible for people outside Curos to check us too."
+  description="Curos's approach to AI safety — evaluations, oversight, and the commitments behind every Ichnus release."
+  narrow
+>
+  <section class="prose">
+    <h2>What safety means here</h2>
+    <p>
+      When we say a model is "safe enough to release," we mean something specific: that we have tested it
+      against a set of published criteria, that the Safety &amp; Evaluations Committee signed off, and that
+      we can describe what we did not test and why. We do not mean that risk is zero. Anyone who promises
+      that is trying to sell you something.
+    </p>
+    <p>
+      Safety at Curos rests on four pillars, each of which is someone's full-time job:
+    </p>
+    <ul>
+      <li><strong>Measure.</strong> An evaluation suite that every model must pass before release — capability, safety, and honesty checks. This is our <a href="/safety/evaluations">approach to model evaluations</a>.</li>
+      <li><strong>Understand.</strong> Interpretability research that tries to explain what models are doing, not just test what they output.</li>
+      <li><strong>Oversee.</strong> Independent committee sign-off and published release reports. No model ships on a single person's say-so.</li>
+      <li><strong>Listen.</strong> A community that can report problems, and a commitment to treat reports seriously — including when they are inconvenient.</li>
+    </ul>
+
+    <h2>Release gates</h2>
+    <p>
+      Before any model is deployed to Ichnus users, it has to clear the same set of gates. The gates are
+      not optional, and the Safety &amp; Evaluations Committee has the power to delay a release. In practice
+      it has delayed two.
+    </p>
+  </section>
+
+  <div class="card-grid card-grid--single">
+    <div class="link-card">
+      <h3>1 · Evaluation suite</h3>
+      <p>The full evaluation suite passes: capability benchmarks within published bounds, safety evals clear, red-teaming rounds complete with findings triaged.</p>
+    </div>
+    <div class="link-card">
+      <h3>2 · Interpretability review</h3>
+      <p>The interpretability team reviews anything the model does that its training data cannot obviously explain. Unexplained capability at meaningful risk is a blocker.</p>
+    </div>
+    <div class="link-card">
+      <h3>3 · Committee sign-off</h3>
+      <p>The Safety &amp; Evaluations Committee meets, reviews the evaluation report, and signs off or asks for more work. Its minutes are published.</p>
+    </div>
+    <div class="link-card">
+      <h3>4 · Public report</h3>
+      <p>Alongside the release, we publish the evaluation report — what we tested, what we found, and what we did not test. The report, not the press release, is the announcement.</p>
+    </div>
+  </div>
+
+  <section class="prose">
+    <h2>Incident response</h2>
+    <p>
+      We track incidents the way we track everything else: in the open, with a postmortem. If a model
+      does something harmful, that becomes a published incident record with the trigger, the fix, and the
+      change to our process. The <a href="/status">status page</a> covers availability; incidents about
+      model behavior get reported to the Safety Committee and summarized in the newsroom.
+    </p>
+
+    <h2>Limits of this page</h2>
+    <p>
+      Curos is a concept project. There is no real evaluation suite, no real committee, and no real product
+      being gated. This page is a design proposal for how an accountable AI organization could run itself.
+    </p>
+    <a class="back-link" href="/safety/evaluations">Read about our approach to evaluations →</a>
+  </section>
+</Page>

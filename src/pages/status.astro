@@ -1,0 +1,89 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page
+  title="Status"
+  kicker="Resources · Status"
+  lede="Live status of Ichnus and the systems behind it. Right now, everything is operational. We publish incidents here when they happen, and keep a history of the last 90 days."
+  description="The status page for Ichnus by Curos — all systems operational. Part of a concept project."
+>
+  <div class="status-banner">
+    <span class="status-dot"></span>
+    <p>All systems operational</p>
+    <span>· Updated {new Date().toUTCString().slice(0, 16)} UTC</span>
+  </div>
+
+  <section class="mt-xl">
+    <h2 class="section-title section-title--sm">Components</h2>
+    <div class="component-list">
+      <div class="component-row">
+        <span class="component-name">Ichnus assistant (Mantus)</span>
+        <span class="component-state"><span class="dot"></span>Operational</span>
+      </div>
+      <div class="component-row">
+        <span class="component-name">Ichnus assistant (Krus)</span>
+        <span class="component-state"><span class="dot"></span>Operational</span>
+      </div>
+      <div class="component-row">
+        <span class="component-name">Ichnus assistant (Corus)</span>
+        <span class="component-state"><span class="dot"></span>Operational</span>
+      </div>
+      <div class="component-row">
+        <span class="component-name">API access</span>
+        <span class="component-state"><span class="dot"></span>Operational</span>
+      </div>
+      <div class="component-row">
+        <span class="component-name">Web app</span>
+        <span class="component-state"><span class="dot"></span>Operational</span>
+      </div>
+      <div class="component-row">
+        <span class="component-name">Mobile apps</span>
+        <span class="component-state"><span class="dot"></span>Operational</span>
+      </div>
+      <div class="component-row">
+        <span class="component-name">Research portal</span>
+        <span class="component-state"><span class="dot"></span>Operational</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="uptime-table">
+    <h2 class="section-title section-title--sm">Uptime, last 90 days</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Component</th><th>Uptime</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ichnus assistant</td><td class="num">99.98%</td></tr>
+          <tr><td>API access</td><td class="num">99.95%</td></tr>
+          <tr><td>Web app</td><td class="num">99.99%</td></tr>
+          <tr><td>Mobile apps</td><td class="num">99.97%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="incident-list">
+    <h2 class="section-title section-title--sm">Recent incidents</h2>
+    <div class="incident">
+      <p class="incident-title">Elevated latency on Krus</p>
+      <p class="incident-meta">June 18, 2026 · Resolved · 42 minutes</p>
+      <p>A serving pool for Krus degraded under load during a peak period. We routed traffic to healthy pools and added capacity. Response times returned to normal within the hour.</p>
+    </div>
+    <div class="incident">
+      <p class="incident-title">Corus capacity management</p>
+      <p class="incident-meta">April 9, 2026 · Resolved · 3 hours</p>
+      <p>Fair-use limits on Corus were applied too aggressively after a config change, blocking some legitimate research use. We corrected the configuration and published the change in the next transparency update.</p>
+    </div>
+    <div class="incident">
+      <p class="incident-title">Mobile sync issue</p>
+      <p class="incident-meta">January 22, 2026 · Resolved · 1.5 hours</p>
+      <p>A small number of users saw delayed sync of conversations across devices. The issue was a backend queue backlog, and all conversations were reconciled.</p>
+    </div>
+  </section>
+
+  <p class="data-note mt-xl">
+    This status page is part of the Curos concept project. No real service exists, and these figures are illustrative.
+  </p>
+</Page>

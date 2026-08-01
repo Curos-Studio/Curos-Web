@@ -1,0 +1,7 @@
+---
+import Model from '../../layouts/Model.astro';
+import { models } from '../../data/models';
+
+const model = models.find((m) => m.slug === 'mantus')!;
+---
+<Model model={model} description="Mantus — the balanced, all-round default of the Ichnus model family. Concept project." />

@@ -1,0 +1,139 @@
+---
+import Page from '../layouts/Page.astro';
+import { people } from '../data/people';
+import { models } from '../data/models';
+---
+<Page
+  title="About Curos"
+  kicker="Company"
+  lede="Curos is a non-profit AI research organization building Ichnus — a free AI assistant. We were founded on a simple argument: the most important technology of this century should serve everyone, not just those who can pay for it."
+  description="Why Curos exists, how it works, and who builds it. Curos is a concept project, not a real organization."
+>
+  <section class="prose">
+    <h2>Why Curos exists</h2>
+    <p>
+      Artificial intelligence is quickly becoming infrastructure — the kind of technology that shapes
+      how people work, learn, get answers, and make decisions. Infrastructure of that scale should be
+      accountable to the public interest, the way roads and libraries are. We believe it should not be
+      accountable to a quarterly earnings call.
+    </p>
+    <p>
+      That is the hole Curos is built to fill. We are an independent non-profit AI lab. Our product,
+      Ichnus, is free for everyone. Our research is published in the open. Our decisions are governed
+      by a charter, an independent board, and the people who use what we build.
+    </p>
+
+    <h2>What we believe</h2>
+    <p>Four commitments run through everything Curos does:</p>
+    <ul>
+      <li><strong>Non-profit by structure.</strong> No shareholders, no investors demanding growth at any cost. Every decision is measured against our mission.</li>
+      <li><strong>Free by default.</strong> Ichnus is free to use, because good AI shouldn't be gated behind a paywall for the people who need it most.</li>
+      <li><strong>Open about how it works.</strong> We publish what we can about how our models are trained, tested, and deployed. Trust is earned in the open.</li>
+      <li><strong>Accountable by design.</strong> We publish our safety evaluations and give the people who use Ichnus a real say in how it behaves.</li>
+    </ul>
+
+    <h2>What we do</h2>
+    <p>
+      Curos does two things that feed each other. First, we do research — on interpretability, alignment,
+      model evaluations, reasoning, multi-agent systems, and the efficiency that makes all of it affordable.
+      Second, we build a product people can use today: Ichnus, powered by three model tiers.
+    </p>
+
+    <h2>How we got here</h2>
+    <p>
+      Curos is young. Here is the short version of how it went from an argument to an organization with a
+      product people actually use.
+    </p>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="timeline-date">Feb 2025</p>
+      <div>
+        <h3>Curos comes out of stealth</h3>
+        <p>Founded by a small group of researchers and engineers who left better-funded labs to build something structurally different: an AI organization with no shareholders.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">Mar 2025</p>
+      <div>
+        <h3>The founding charter is adopted</h3>
+        <p>Non-distribution, free access, openness, and independent oversight are written into a charter the board cannot quietly amend. See the <a href="/governance">full governance structure</a>.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">May 2025</p>
+      <div>
+        <h3>Ichnus launches, free from day one</h3>
+        <p>The first public release, powered by Krus. No waitlist, no paid tier gating basic capability — a stance we have not moved from since.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">Oct 2025</p>
+      <div>
+        <h3>First public safety evaluation report</h3>
+        <p>Curos publishes what it tested, what it found, and what it didn't test — the format every release report has followed since. Read our <a href="/safety/evaluations">approach to evaluations</a>.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">Mar 2026</p>
+      <div>
+        <h3>First annual transparency report</h3>
+        <p>Funding sources, spending, and salary bands, published in full. The <a href="/transparency">transparency page</a> is updated on the same cadence every year since.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">Jul 2026</p>
+      <div>
+        <h3>Corus ships, free with fair-use limits</h3>
+        <p>The frontier tier of the Ichnus family — Curos's answer to the idea that the most capable models have to be paywalled.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    {models.map((model) => (
+      <a class="link-card" href={`/models/${model.slug}`}>
+        <p class="card-meta"><span>{model.tier} tier</span></p>
+        <h3>{model.name}: {model.tagline}</h3>
+        <p>{model.desc}</p>
+      </a>
+    ))}
+  </div>
+
+  <section class="prose">
+    <p>
+      You can read about the research agenda on the <a href="/research">research page</a>, our approach to
+      safety and evaluation on the <a href="/safety">safety page</a>, and exactly where our money comes from
+      on the <a href="/transparency">transparency page</a>.
+    </p>
+
+    <h2>Who builds Curos</h2>
+    <p>
+      We are a small team of researchers, engineers, and people who believe AI should be held to a public
+      standard. Most of us work remotely; none of us is motivated by equity in a company that could be sold.
+    </p>
+  </section>
+
+  <div class="org-grid">
+    {people.map((p) => (
+      <div class="org-card">
+        <p class="org-role">{p.group}</p>
+        <h3>{p.name}</h3>
+        <p>{p.role}</p>
+        <p>{p.bio}</p>
+      </div>
+    ))}
+  </div>
+
+  <section class="prose">
+    <h2>A note on what this site is</h2>
+    <p>
+      Curos and Ichnus are a concept project — a personal exercise in design and writing, not a real
+      organization. None of the people, products, papers, or figures on this site are real. If you are
+      here because you expected a working assistant, you will not find one. We hope the site is useful
+      as an example of what accountable, transparent AI infrastructure could look like.
+    </p>
+    <a class="back-link" href="/">← Back to home</a>
+  </section>
+</Page>

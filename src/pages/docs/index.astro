@@ -1,0 +1,46 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getCollection } from 'astro:content';
+
+const allDocs = (await getCollection('docs')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const groups = allDocs.reduce<Record<string, typeof allDocs>>((acc, entry) => {
+  const s = entry.data.section;
+  (acc[s] ??= []).push(entry);
+  return acc;
+}, {});
+const groupOrder = ['Start here', 'Guides', 'Reference', 'Legal', 'Community'];
+---
+<Page
+  title="Documentation"
+  kicker="Resources · Documentation"
+  lede="How Ichnus works, how to use it, how to integrate it, and how Curos operates. The documentation is written for people, kept current, and — like everything here — fictional."
+  description="Documentation for Ichnus by Curos: getting started, API reference, guides, and FAQs. Concept project."
+>
+  {groupOrder.map((group, i) => {
+    const entries = groups[group];
+    if (!entries) return null;
+    return (
+      <section class={i > 0 ? 'mt-xl' : undefined}>
+        <h2 class="section-title section-title--sm">{group}</h2>
+        <div class="card-grid">
+          {entries.map((entry) => (
+            <a class="link-card" href={`/docs/${entry.id}`}>
+              <h3>{entry.data.title}</h3>
+              <p>{entry.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="prose mt-xl">
+    <h2>Not what you're looking for?</h2>
+    <p>
+      The <a href="/docs/help-center">help center</a> has answers to common questions, and the
+      <a href="/contact">contact page</a> is where you can reach a person. If you need a quick overview of
+      the models, the <a href="/models">models page</a> is a better starting point.
+    </p>
+  </section>
+</Page>

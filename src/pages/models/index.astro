@@ -1,0 +1,50 @@
+---
+import Page from '../../layouts/Page.astro';
+import { models } from '../../data/models';
+---
+<Page
+  title="The Ichnus model family"
+  kicker="Models"
+  lede="One assistant, three tiers. Every model in the Ichnus family is free for everyone, tuned for a different job, and held to the same published evaluation standard before release."
+  description="Krus, Mantus, and Corus — the three model tiers behind Ichnus. Concept project."
+>
+  <div class="model-grid">
+    {models.map((model) => (
+      <a class="model-card" href={`/models/${model.slug}`}>
+        <p class="model-tag">{model.tier}</p>
+        <h3 class="model-name">{model.name}</h3>
+        <p class="model-desc">{model.desc}</p>
+        <ul class="model-specs">
+          {model.bestFor.slice(0, 3).map((spec) => <li>{spec}</li>)}
+        </ul>
+      </a>
+    ))}
+  </div>
+
+  <section class="prose mt-xl">
+    <h2>How to choose</h2>
+    <p>
+      If you just want help with something quick, start with <strong>Krus</strong> — it is fast and costs
+      almost nothing to serve. For everyday work — writing, analysis, planning — <strong>Mantus</strong> is
+      the default. When the problem is genuinely hard, switch to <strong>Corus</strong> and give it time to
+      think.
+    </p>
+    <p>
+      Ichnus chooses the right tier for your question automatically. When you need to decide for yourself,
+      you can switch at any time in the app.
+    </p>
+
+    <h2>One standard for safety</h2>
+    <p>
+      Every model — including the fast one — passes the same evaluation suite before release. Being cheap to
+      run is not a license to be less careful. You can read about the standard in our <a
+      href="/safety/evaluations">approach to model evaluations</a>.
+    </p>
+
+    <h2>Benchmarks</h2>
+    <p>
+      Each model page includes a benchmark table with its scores on public benchmarks and on our internal
+      evaluations. The figures are illustrative, as everything on this site is — Curos is a concept project.
+    </p>
+  </section>
+</Page>

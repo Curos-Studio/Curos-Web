@@ -1,0 +1,30 @@
+---
+import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
+
+const current = Astro.url.pathname;
+---
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <Logo />
+      <span class="brand-word">{site.name}</span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+      <a class="btn btn-primary" href="/contact">Try {site.name}</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

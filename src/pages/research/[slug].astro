@@ -1,0 +1,25 @@
+---
+import Research from '../../layouts/Research.astro';
+import { render, getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const papers = await getCollection('research');
+  return papers.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+---
+<Research
+  title={data.title}
+  date={data.date}
+  authors={data.authors}
+  category={data.category}
+  readingTime={data.readingTime}
+  abstract={data.abstract}
+  description={data.summary}
+>
+  <Content />
+  <a class="back-link" href="/research">All research →</a>
+</Research>

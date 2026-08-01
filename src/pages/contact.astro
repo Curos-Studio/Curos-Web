@@ -1,0 +1,72 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page
+  title="Contact Curos"
+  kicker="Company · Contact"
+  lede="We are a small team and we read everything. Whether you have feedback on Ichnus, a research question, a media inquiry, or a complaint about a model's behavior, the fastest way to reach us is below."
+  description="How to contact Curos. Concept project — this form does not send anywhere."
+  narrow
+>
+  <section class="prose">
+    <h2>What should you contact us about?</h2>
+    <ul>
+      <li>Feedback on Ichnus — what it gets wrong, what it gets right, what it should do</li>
+      <li>Research collaboration or a question about our papers</li>
+      <li>Press and media inquiries</li>
+      <li>Funding or partnership conversations</li>
+      <li>A concern about model behavior or safety, which we take seriously and log separately</li>
+    </ul>
+
+    <h2>Send a message</h2>
+    <p>
+      If you are reporting a safety concern, please mark it as such so it reaches the Safety &amp;
+      Evaluations Committee. If you are asking for support with Ichnus, the <a href="/docs/help-center">help
+      center</a> is the fastest place to start.
+    </p>
+  </section>
+
+  <form class="contact-form" action="/contact" method="post">
+    <label>
+      Your name
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label>
+      Topic
+      <select name="topic" required>
+        <option value="">Choose a topic</option>
+        <option>Feedback on Ichnus</option>
+        <option>Research</option>
+        <option>Press</option>
+        <option>Funding</option>
+        <option>Safety concern</option>
+        <option>Support</option>
+        <option>Something else</option>
+      </select>
+    </label>
+    <label>
+      Message
+      <textarea name="message" placeholder="Tell us what's on your mind." required></textarea>
+    </label>
+    <div>
+      <button class="btn btn-primary" type="submit">Send message</button>
+    </div>
+  </form>
+
+  <section class="prose mt-xl">
+    <h2>Other ways to reach us</h2>
+    <ul>
+      <li>For safety concerns specifically: safety@curos.space (a fictional address)</li>
+      <li>For the community council: council@curos.space (also fictional)</li>
+      <li>By post, at our (fictional) registered address in the list of organizational details in our documents</li>
+    </ul>
+    <p>
+      One honest note: Curos is a concept project. This form does not send anywhere, and no one is reading
+      your message. If you have reached out expecting a real organization, we are sorry for the confusion.
+    </p>
+  </section>
+</Page>

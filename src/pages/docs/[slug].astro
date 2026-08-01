@@ -1,0 +1,24 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { render, getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const allDocs = await getCollection('docs');
+  return allDocs.map((entry) => ({ params: { slug: entry.id }, props: { entry, allDocs } }));
+}
+
+const { entry, allDocs } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+---
+<Docs
+  title={data.title}
+  section={data.section}
+  updated={data.updated}
+  description={data.summary}
+  allDocs={allDocs.map((d) => ({ slug: d.id, data: { title: d.data.title, section: d.data.section } }))}
+  currentSlug={entry.id}
+>
+  <Content />
+  <a class="back-link" href="/docs">All documentation →</a>
+</Docs>
