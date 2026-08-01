@@ -12,7 +12,7 @@ interface Props {
   currentSlug: string;
 }
 
-const { title, section, updated, description, allDocs, currentSlug } = Astro.props;
+const { title, updated, description, allDocs, currentSlug } = Astro.props;
 
 const groups = allDocs.reduce<Record<string, DocEntry[]>>((acc, entry) => {
   const s = entry.data.section;
@@ -22,17 +22,10 @@ const groups = allDocs.reduce<Record<string, DocEntry[]>>((acc, entry) => {
 const groupOrder = ['Start here', 'Guides', 'Reference', 'Legal', 'Community'];
 ---
 <Base title={title} description={description}>
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/docs">Documentation</a>
-    <span class="sep">/</span>
-    <span>{title}</span>
-  </nav>
-
   <div class="page">
     <div class="content-grid">
       <div>
         <header class="page-header">
-          <p class="page-kicker">{section}</p>
           <h1 class="page-title">{title}</h1>
           {updated && <p class="page-meta"><span>Updated {formatDate(updated)}</span></p>}
         </header>

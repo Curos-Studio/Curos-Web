@@ -126,6 +126,7 @@
 
   --container: 1280px;
   --gutter: clamp(1.5rem, 4vw, 3rem);
+  --nav-height: 4.5rem;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 180ms;
@@ -228,6 +229,17 @@ select:focus-visible,
   max-width: var(--container);
   margin: 0 auto;
   padding: var(--space-xl) var(--gutter);
+}
+
+/* Home page: sections after "featured" sit a touch closer together, and the
+   news section gets extra breathing room before the footer instead. */
+#principles .section-inner,
+.models .section-inner,
+#news .section-inner {
+  padding-top: var(--space-lg);
+}
+#news .section-inner {
+  padding-bottom: var(--space-2xl);
 }
 
 .section-dark {
@@ -333,8 +345,9 @@ select:focus-visible,
 
 .nav-inner {
   max-width: var(--container);
+  min-height: var(--nav-height);
   margin: 0 auto;
-  padding: 1.15rem var(--gutter);
+  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -410,6 +423,21 @@ select:focus-visible,
 
 .hero { max-width: var(--container); margin: 0 auto; padding: var(--space-xl) var(--gutter) 0; }
 
+.hero-video {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-xl);
+  aspect-ratio: 16 / 9;
+  background: var(--bg-sunken);
+}
+
+.hero-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -421,9 +449,9 @@ select:focus-visible,
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(2.45rem, 4.6vw, 3.85rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.95rem, 3.5vw, 2.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .hero-title .em {
@@ -442,7 +470,13 @@ select:focus-visible,
   max-width: 42ch;
 }
 
-.hero-actions { margin-top: var(--space-lg); }
+.hero-actions {
+  margin-top: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
 
 .statement-block {
   background: var(--dark-bg);
@@ -534,7 +568,7 @@ select:focus-visible,
    Models
    ========================================================================== */
 
-.model-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.model-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-md); }
 
 .model-card {
   padding: var(--space-lg) var(--space-lg) var(--space-xl);
@@ -587,7 +621,7 @@ select:focus-visible,
    News
    ========================================================================== */
 
-.news-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); }
+.news-grid { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-lg) var(--space-md); }
 .news-card { display: flex; flex-direction: column; gap: 0.9rem; }
 
 .news-meta {
@@ -614,7 +648,6 @@ select:focus-visible,
 .footer-cta {
   padding: var(--space-2xl) var(--gutter) var(--space-xl);
   text-align: center;
-  border-bottom: 1px solid var(--dark-border);
 }
 
 .cta-title {
@@ -631,8 +664,6 @@ select:focus-visible,
   max-width: 48ch;
   color: var(--dark-ink-soft);
 }
-
-.footer-cta .btn { margin-top: var(--space-lg); }
 
 /* ==========================================================================
    Footer
@@ -695,27 +726,7 @@ select:focus-visible,
 
 .page { max-width: var(--container); margin: 0 auto; padding: var(--space-xl) var(--gutter) var(--space-2xl); }
 
-/* Narrow variant — for pages that are pure reading (no grids, no tables)
-   so the text column isn't stranded in the middle of a wide, mostly-empty
-   shell. Breadcrumbs get the matching width so their left edges line up. */
-.page--narrow { max-width: 940px; }
-
-.page-header { max-width: 740px; }
-.page--narrow .page-header { max-width: none; }
-.page--narrow .prose { max-width: none; }
-.page--narrow .prose p,
-.page--narrow .prose li { max-width: 72ch; }
-.page--narrow .paper-header { max-width: none; }
-.page--narrow .abstract-block { max-width: none; }
-.page--narrow .abstract-block p { max-width: 72ch; }
-
-.page-kicker {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: var(--ink-faint);
-  margin-bottom: var(--space-sm);
-}
+.page-header { max-width: 100%; }
 
 .page-title {
   font-family: var(--font-serif);
@@ -723,7 +734,7 @@ select:focus-visible,
   font-size: clamp(2.2rem, 4.1vw, 3.3rem);
   line-height: 1.12;
   letter-spacing: -0.015em;
-  max-width: 21ch;
+  max-width: 100%;
 }
 
 .page-lede {
@@ -731,7 +742,7 @@ select:focus-visible,
   font-size: 1.12rem;
   line-height: 1.65;
   color: var(--ink-soft);
-  max-width: 62ch;
+  max-width: 100%;
 }
 
 .page-meta {
@@ -753,23 +764,6 @@ select:focus-visible,
    regardless of what that content is (collapses cleanly with prose h2 margins). */
 .page-header + * { margin-top: var(--space-xl); }
 
-/* Breadcrumbs */
-.breadcrumbs {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-md) var(--gutter) 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--ink-faint);
-}
-.breadcrumbs a { transition: color var(--dur-fast) ease; }
-.breadcrumbs a:hover { color: var(--ink); }
-.breadcrumbs .sep { opacity: 0.5; }
-.breadcrumbs--narrow { max-width: 940px; }
-
 /* Back link */
 .back-link {
   display: inline-flex;
@@ -787,7 +781,7 @@ select:focus-visible,
    Prose (article bodies from MDX)
    ========================================================================== */
 
-.prose { max-width: 68ch; }
+.prose { max-width: 100%; }
 /* Any prose block that follows another element (a card grid, a table, another
    section) gets a consistent lead-in gap — prevents content butting up
    against whatever came before it. */
@@ -812,7 +806,7 @@ select:focus-visible,
   scroll-margin-top: 100px;
 }
 
-.prose p { color: var(--ink-soft); font-size: 1.03rem; line-height: 1.72; max-width: 62ch; }
+.prose p { color: var(--ink-soft); font-size: 1.03rem; line-height: 1.72; max-width: 100%; }
 
 .prose strong { color: var(--ink); font-weight: 600; }
 
@@ -867,9 +861,26 @@ select:focus-visible,
   border-radius: 5px;
 }
 
+/* Shiki (astro-code) bakes these as inline styles on <pre>/<span>, so we point
+   them at our own theme tokens instead of a fixed hex theme — this is what
+   keeps highlighted code in sync with the light/dark toggle. */
+:root {
+  --astro-code-background: var(--bg-raised);
+  --astro-code-foreground: var(--ink);
+  --astro-code-token-comment: var(--ink-faint);
+  --astro-code-token-punctuation: var(--ink-soft);
+  --astro-code-token-parameter: var(--ink-soft);
+  --astro-code-token-constant: color-mix(in srgb, var(--accent-oxblood) 70%, var(--ink) 30%);
+  --astro-code-token-string: color-mix(in srgb, var(--accent-pine) 70%, var(--ink) 30%);
+  --astro-code-token-string-expression: var(--astro-code-token-string);
+  --astro-code-token-link: var(--astro-code-token-string);
+  --astro-code-token-keyword: color-mix(in srgb, var(--accent-indigo) 70%, var(--ink) 30%);
+  --astro-code-token-function: var(--astro-code-token-keyword);
+}
+
 .prose pre {
-  background: var(--dark-bg);
-  color: var(--dark-ink);
+  background: var(--bg-raised);
+  color: var(--ink);
   padding: 1.4rem 1.5rem;
   border-radius: var(--radius-md);
   overflow-x: auto;
@@ -908,10 +919,10 @@ select:focus-visible,
 .card-grid {
   margin-top: var(--space-xl);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: var(--space-md);
 }
-.card-grid--single { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.card-grid--single { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
 
 .link-card {
   display: flex;
@@ -950,13 +961,13 @@ select:focus-visible,
    Research papers
    ========================================================================== */
 
-.paper-header { max-width: 760px; }
+.paper-header { max-width: 100%; }
 
 .abstract-block {
   margin: var(--space-xl) 0;
   padding-top: var(--space-lg);
   border-top: 1px solid var(--border);
-  max-width: 68ch;
+  max-width: 100%;
 }
 .abstract-block h2 {
   font-family: var(--font-sans);
@@ -1060,7 +1071,7 @@ select:focus-visible,
   padding: var(--space-md);
   border-radius: var(--radius-md);
   background: var(--bg-raised);
-  max-width: 720px;
+  max-width: 100%;
 }
 .status-dot {
   width: 10px;
@@ -1073,7 +1084,7 @@ select:focus-visible,
 .status-banner p { font-weight: 600; font-size: 1rem; }
 .status-banner span { color: var(--ink-soft); font-size: 0.92rem; }
 
-.component-list { margin-top: var(--space-md); max-width: 720px; }
+.component-list { margin-top: var(--space-md); max-width: 100%; }
 
 .component-row {
   display: flex;
@@ -1104,7 +1115,7 @@ select:focus-visible,
 .incident:first-child { padding-top: 0; }
 .incident-title { font-weight: 600; }
 .incident-meta { font-size: 0.85rem; color: var(--ink-faint); margin-top: 0.35rem; }
-.incident p { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.6rem; max-width: 62ch; }
+.incident p { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.6rem; max-width: 100%; }
 
 /* ==========================================================================
    Timeline
@@ -1133,7 +1144,7 @@ select:focus-visible,
 .org-grid {
   margin-top: var(--space-xl);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: var(--space-md);
 }
 
@@ -1160,7 +1171,11 @@ select:focus-visible,
   align-items: start;
 }
 
-.aside { position: sticky; top: 100px; }
+.aside {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-sm));
+  margin-top: calc(var(--space-sm) - var(--space-xl));
+}
 
 .aside-group { margin-bottom: var(--space-lg); }
 .aside-group:last-of-type { margin-bottom: 0; }
@@ -1195,14 +1210,13 @@ select:focus-visible,
    Solutions pages
    ========================================================================== */
 
-.solution-hero { max-width: 780px; }
+.solution-hero { max-width: 100%; }
 
 .solution-features {
   margin-top: var(--space-xl);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: var(--space-md);
-  max-width: 920px;
 }
 .solution-feature {
   padding: var(--space-md) var(--space-lg);
@@ -1291,7 +1305,7 @@ select:focus-visible,
 
 @media (max-width: 1000px) {
   .content-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
-  .aside { position: static; }
+  .aside { position: static; margin-top: 0; }
 }
 
 @media (max-width: 900px) {
@@ -1300,11 +1314,7 @@ select:focus-visible,
   .hero-sub { max-width: none; }
   .featured { grid-template-columns: 1fr; gap: var(--space-md); }
   .principles-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
-  .model-grid { grid-template-columns: 1fr; }
-  .news-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
-  .card-grid { grid-template-columns: 1fr; }
-  .solution-features { grid-template-columns: 1fr; }
-  .org-grid { grid-template-columns: 1fr; }
+  .news-grid { gap: var(--space-lg) var(--space-md); }
 }
 
 @media (max-width: 860px) {
@@ -1334,7 +1344,9 @@ select:focus-visible,
 @media (max-width: 640px) {
   .section-inner { padding: var(--space-xl) var(--gutter); }
   .hero { padding: var(--space-lg) var(--gutter) 0; }
+  .hero-video { border-radius: var(--radius-md); margin-bottom: var(--space-lg); }
   .hero-grid { padding-bottom: var(--space-lg); }
+  .hero-actions { gap: var(--space-sm); }
   .statement-block { padding: var(--space-xl) var(--space-md); border-radius: var(--radius-md); }
   .footer-cta { padding: var(--space-xl) var(--gutter) var(--space-lg); }
   .featured-list-row { flex-direction: column; gap: 0.3rem; align-items: flex-start; }
@@ -1343,7 +1355,6 @@ select:focus-visible,
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 
   .page { padding: var(--space-lg) var(--gutter) var(--space-xl); }
-  .breadcrumbs { padding: var(--space-md) var(--gutter) 0; }
   .job-row { flex-direction: column; gap: 0.35rem; align-items: flex-start; }
   .job-row:hover { padding-left: 0; }
   .timeline-item { grid-template-columns: 1fr; gap: 0.4rem; }

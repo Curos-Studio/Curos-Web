@@ -10,15 +10,8 @@ interface Props {
 const { model, description } = Astro.props;
 ---
 <Base title={model.name} description={description}>
-  <nav class="breadcrumbs breadcrumbs--narrow" aria-label="Breadcrumb">
-    <a href="/models">Models</a>
-    <span class="sep">/</span>
-    <span>{model.name}</span>
-  </nav>
-
-  <div class="page page--narrow">
+  <div class="page">
     <header class="page-header">
-      <p class="page-kicker">{model.tier} tier</p>
       <h1 class="page-title">{model.name}</h1>
       <p class="page-lede">{model.tagline} {model.desc}</p>
       <p class="page-meta">

@@ -12,20 +12,11 @@ interface Props {
   description?: string;
 }
 
-const { title, date, authors, category, readingTime, abstract, description } = Astro.props;
+const { title, date, authors, readingTime, abstract, description } = Astro.props;
 ---
 <Base title={title} description={description}>
-  <nav class="breadcrumbs breadcrumbs--narrow" aria-label="Breadcrumb">
-    <a href="/research">Research</a>
-    <span class="sep">/</span>
-    <a href={`/research#${category.toLowerCase().replace(/\s+/g, '-')}`}>{category}</a>
-    <span class="sep">/</span>
-    <span>{title}</span>
-  </nav>
-
-  <div class="page page--narrow">
+  <div class="page">
     <header class="paper-header">
-      <p class="page-kicker">{category}</p>
       <h1 class="page-title">{title}</h1>
       <p class="page-meta">
         <span>{formatDate(date)}</span>

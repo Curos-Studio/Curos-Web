@@ -4,4 +4,9 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://curosai.vercel.app',
   integrations: [mdx()],
+  markdown: {
+    shikiConfig: {
+      theme: 'css-variables',
+    },
+  },
 });
