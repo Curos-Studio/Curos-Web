@@ -892,7 +892,10 @@ select:focus-visible,
 .prose pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 
 .prose table {
+  display: block;
   width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
   margin: 2rem 0;
   font-size: 0.92rem;
@@ -1304,7 +1307,7 @@ select:focus-visible,
 }
 
 @media (max-width: 1000px) {
-  .content-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .content-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .aside { position: static; margin-top: 0; }
 }
 
