@@ -9,10 +9,10 @@ const latest = news.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 <Base title="Home">
   <section class="hero">
     <div class="hero-video">
-      <video id="hero-video-light" class="hero-video-light" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <video id="hero-video-light" class="hero-video-light" autoplay muted loop playsinline preload="auto" poster="/video/hero-light-poster.jpg" aria-hidden="true">
         <source src="/video/hero-light.mp4" type="video/mp4" />
       </video>
-      <video id="hero-video-dark" class="hero-video-dark" muted loop playsinline preload="auto" aria-hidden="true">
+      <video id="hero-video-dark" class="hero-video-dark" autoplay muted loop playsinline preload="auto" poster="/video/hero-dark-poster.jpg" aria-hidden="true">
         <source src="/video/hero-dark.mp4" type="video/mp4" />
       </video>
     </div>
@@ -155,6 +155,9 @@ const latest = news.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()
       const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
       const SYNC_THRESHOLD = 0.08;
 
+      lightVideo.muted = true;
+      darkVideo.muted = true;
+
       const startBoth = () => {
         lightVideo.play().catch(() => {});
         darkVideo.play().catch(() => {});
@@ -168,6 +171,20 @@ const latest = news.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()
         lightVideo.addEventListener('canplay', onReady, { once: true });
         darkVideo.addEventListener('canplay', onReady, { once: true });
       }
+
+      // Some browsers (notably iOS Safari in Low Power Mode) silently block
+      // even muted autoplay until the user interacts with the page at all.
+      // Retry on the first interaction, and whenever the tab regains visibility.
+      const retryIfStalled = () => {
+        if (lightVideo.paused) lightVideo.play().catch(() => {});
+        if (darkVideo.paused) darkVideo.play().catch(() => {});
+      };
+      ['touchstart', 'click', 'scroll', 'keydown'].forEach((type) => {
+        document.addEventListener(type, retryIfStalled, { once: true, passive: true });
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') retryIfStalled();
+      });
 
       // Hard-sync the incoming video to the outgoing one's exact timestamp right
       // as a theme switch begins, so the crossfade starts from matching frames.
