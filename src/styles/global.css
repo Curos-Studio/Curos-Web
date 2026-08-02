@@ -185,6 +185,7 @@ img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 h1, h2, h3, h4, h5, p { margin: 0; }
+p { text-align: justify; }
 ul, ol { margin: 0; padding: 0; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -424,6 +425,7 @@ select:focus-visible,
 .hero { max-width: var(--container); margin: 0 auto; padding: var(--space-xl) var(--gutter) 0; }
 
 .hero-video {
+  position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
   margin-bottom: var(--space-xl);
@@ -433,10 +435,21 @@ select:focus-visible,
 
 .hero-video video {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 1100ms var(--ease);
+  will-change: opacity;
+  backface-visibility: hidden;
 }
+
+.hero-video-light { opacity: 1; }
+.hero-video-dark { opacity: 0; }
+
+:root[data-theme="dark"] .hero-video-light { opacity: 0; }
+:root[data-theme="dark"] .hero-video-dark { opacity: 1; }
 
 .hero-grid {
   display: grid;

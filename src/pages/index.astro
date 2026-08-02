@@ -9,8 +9,11 @@ const latest = news.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 <Base title="Home">
   <section class="hero">
     <div class="hero-video">
-      <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
-        <source src="/video/hero.mp4" type="video/mp4" />
+      <video id="hero-video-light" class="hero-video-light" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="/video/hero-light.mp4" type="video/mp4" />
+      </video>
+      <video id="hero-video-dark" class="hero-video-dark" muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="/video/hero-dark.mp4" type="video/mp4" />
       </video>
     </div>
 
@@ -141,4 +144,54 @@ const latest = news.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()
       <a class="text-link mt-lg" href="/news">All news <span class="arrow">→</span></a>
     </div>
   </section>
+
+  <script>
+    const lightVideo = document.getElementById('hero-video-light') as HTMLVideoElement | null;
+    const darkVideo = document.getElementById('hero-video-dark') as HTMLVideoElement | null;
+
+    if (lightVideo && darkVideo) {
+      // Both videos play simultaneously at all times, kept frame-synced, so the
+      // CSS opacity transition on theme change is a true crossfade rather than a cut.
+      const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+      const SYNC_THRESHOLD = 0.08;
+
+      const startBoth = () => {
+        lightVideo.play().catch(() => {});
+        darkVideo.play().catch(() => {});
+      };
+
+      if (lightVideo.readyState >= 2 && darkVideo.readyState >= 2) {
+        startBoth();
+      } else {
+        let ready = 0;
+        const onReady = () => { ready++; if (ready >= 2) startBoth(); };
+        lightVideo.addEventListener('canplay', onReady, { once: true });
+        darkVideo.addEventListener('canplay', onReady, { once: true });
+      }
+
+      // Hard-sync the incoming video to the outgoing one's exact timestamp right
+      // as a theme switch begins, so the crossfade starts from matching frames.
+      document.addEventListener('curos:theme-change', (e) => {
+        const detail = (e as CustomEvent<{ dark: boolean }>).detail;
+        const from = detail.dark ? lightVideo : darkVideo;
+        const to = detail.dark ? darkVideo : lightVideo;
+        if (Math.abs(to.currentTime - from.currentTime) > 0.02) {
+          to.currentTime = from.currentTime;
+        }
+        if (to.paused) to.play().catch(() => {});
+      });
+
+      // Background drift correction: continuously nudge the hidden video's time
+      // to match the visible one's, so it's always ready for the next crossfade.
+      setInterval(() => {
+        const visible = isDark() ? darkVideo : lightVideo;
+        const hidden = isDark() ? lightVideo : darkVideo;
+        if (visible.paused || hidden.seeking) return;
+        const diff = hidden.currentTime - visible.currentTime;
+        if (Math.abs(diff) > SYNC_THRESHOLD) {
+          hidden.currentTime = visible.currentTime;
+        }
+      }, 1500);
+    }
+  </script>
 </Base>

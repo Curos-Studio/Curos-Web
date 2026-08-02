@@ -24,7 +24,7 @@ const fullTitle = title === 'Home' ? `${site.org} — AI research and ${site.nam
   <script is:inline>
     (function () {
       var stored = localStorage.getItem('theme');
-      if (stored === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      if (stored !== 'light') document.documentElement.setAttribute('data-theme', 'dark');
     })();
   </script>
 </head>
@@ -62,14 +62,16 @@ const fullTitle = title === 'Home' ? `${site.org} — AI research and ${site.nam
       syncPressed();
       themeToggle.addEventListener('click', function () {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-          document.documentElement.removeAttribute('data-theme');
-          localStorage.setItem('theme', 'light');
-        } else {
+        const nextDark = !isDark;
+        if (nextDark) {
           document.documentElement.setAttribute('data-theme', 'dark');
           localStorage.setItem('theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
         }
         syncPressed();
+        document.dispatchEvent(new CustomEvent('curos:theme-change', { detail: { dark: nextDark } }));
       });
     }
   </script>
