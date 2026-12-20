@@ -1,5 +1,7 @@
 ---
-// Rolling-digit number. Screen readers get the plain value.
+// Rolling-digit number. The real value exists once, as sr-only text.
+// Every visible glyph is CSS generated content (data-g), so it is not
+// part of the page text that screen readers or crawlers read.
 interface Props {
   value: string;
   class?: string;
@@ -13,14 +15,13 @@ let col = 0;
   <span class="odo__vis" aria-hidden="true">
     {[...value].map((c) =>
       /\d/.test(c) ? (
-        <span class="odo__col">
-          <span class="odo__size">{c}</span>
+        <span class="odo__col" data-g={c}>
           <span class="odo__strip" style={`--d:${10 + Number(c)};--i:${col++}`}>
-            {strip.map((s) => <span>{s}</span>)}
+            {strip.map((s) => <span data-g={s}></span>)}
           </span>
         </span>
       ) : (
-        <span>{c}</span>
+        <span data-g={c}></span>
       ),
     )}
   </span>

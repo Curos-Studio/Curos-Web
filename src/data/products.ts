@@ -1,4 +1,4 @@
-// All product, pricing and form settings live here.
+// All product, pricing and contact settings live here.
 // Replace the placeholder values before launch.
 
 export interface Product {
@@ -7,6 +7,8 @@ export interface Product {
   bullets: [string, string, string];
   price: number;
   gumroadUrl: string;
+  /** false: card shows "Available soon" instead of the Buy button */
+  available: boolean;
   bestValue?: boolean;
 }
 
@@ -21,6 +23,7 @@ export const products: Product[] = [
     ],
     price: 29,
     gumroadUrl: 'https://curos.gumroad.com/l/starter-kit',
+    available: false,
   },
   {
     name: 'Ship-It Kit',
@@ -32,6 +35,7 @@ export const products: Product[] = [
     ],
     price: 29,
     gumroadUrl: 'https://curos.gumroad.com/l/ship-it-kit',
+    available: false,
   },
   {
     name: 'Shorts Automation Kit',
@@ -43,6 +47,7 @@ export const products: Product[] = [
     ],
     price: 19,
     gumroadUrl: 'https://curos.gumroad.com/l/shorts-kit',
+    available: false,
   },
   {
     name: 'The Builder Bundle',
@@ -54,6 +59,7 @@ export const products: Product[] = [
     ],
     price: 59,
     gumroadUrl: 'https://curos.gumroad.com/l/builder-bundle',
+    available: false,
     bestValue: true,
   },
 ];
@@ -63,7 +69,7 @@ export const site = {
   name: 'Curos',
   domain: 'curos.space',
   url: 'https://curos.space',
-  email: 'hello@curos.space',
+  email: 'contact@curos.space',
   tagline: 'Kits that make AI build for you.',
   subline: 'Copy. Paste. Ship.',
   description:

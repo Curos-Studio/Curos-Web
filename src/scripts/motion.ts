@@ -51,7 +51,6 @@ function scramble(el: HTMLElement) {
 
 if (motion) {
   document.querySelectorAll<HTMLElement>('[data-scramble]').forEach((el) => {
-    el.setAttribute('aria-label', el.textContent ?? '');
     const host = el.closest('[data-reveal]');
     if (host) onReveal.set(host, () => scramble(el));
     else scramble(el);

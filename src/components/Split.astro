@@ -21,7 +21,7 @@ let n = delay;
       <span aria-hidden="true">
         {words.map((w, wi) => (
           <>
-            <span class="w">{[...w].map((c) => <span class="w__i" style={`--i:${n++}`}>{c}</span>)}</span>
+            <span class="w">{[...w].map((c) => <span class="w__i" style={`--i:${n++}`} data-g={c}></span>)}</span>
             {wi < words.length - 1 ? ' ' : ''}
           </>
         ))}

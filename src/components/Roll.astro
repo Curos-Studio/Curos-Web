@@ -1,8 +1,9 @@
 ---
-// Button label that rolls up to a duplicate on hover.
+// Button label that rolls up to a copy on hover. The copy is CSS
+// generated content (not page text) and aria-hidden.
 interface Props {
   text: string;
 }
 const { text } = Astro.props;
 ---
-<span class="roll"><span class="roll__a">{text}</span><span class="roll__b" aria-hidden="true">{text}</span></span>
+<span class="roll"><span class="roll__a">{text}</span><span class="roll__b" aria-hidden="true" data-text={text}></span></span>

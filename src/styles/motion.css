@@ -44,7 +44,13 @@
   overflow-x: visible;
   overflow-y: clip;
 }
-.odo__size {
+/* Decorative glyphs are generated content: one real copy of the text only */
+.odo [data-g]::before,
+.split [data-g]::before {
+  content: attr(data-g);
+}
+/* the column's own glyph only sizes it to the final digit */
+.odo__col::before {
   visibility: hidden;
 }
 .odo__strip {
@@ -77,6 +83,9 @@
 .roll__b {
   position: absolute;
   inset: 100% 0 auto 0;
+}
+.roll__b::before {
+  content: attr(data-text);
 }
 
 /* ---------- FAQ open / close ---------- */
