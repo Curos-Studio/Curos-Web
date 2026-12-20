@@ -21,9 +21,9 @@ export const products: Product[] = [
       'CLAUDE.md templates that keep Claude on track',
       'A start-here guide for total beginners',
     ],
-    price: 29,
-    gumroadUrl: 'https://curos.gumroad.com/l/starter-kit',
-    available: false,
+    price: 14,
+    gumroadUrl: 'https://curosspace.gumroad.com/l/starter-kit',
+    available: true,
   },
   {
     name: 'Ship-It Kit',

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.frame { padding: 48px 72px 56px; }
+.term { flex: 1; margin-top: 28px; background: #111; display: flex; flex-direction: column; }
+.bar { background: #1A1A1A; height: 40px; display: flex; align-items: center; padding: 0 18px; gap: 8px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
+.dot:nth-child(2) { background: #FEBC2E; }
+.dot:nth-child(3) { background: #28C840; }
+.bar .title { margin-left: 12px; font: 13px ui-monospace, Menlo, monospace; color: #8A8A8A; }
+.body { padding: 30px 34px; font: 20px/1.6 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0; }
+.you { color: #F5F5F5; background: #1A1A1A; padding: 10px 14px; margin: 12px 0 18px; }
+.you b { color: #8A8A8A; font-weight: 400; margin-right: 10px; }
+.c { color: #F5F5F5; } .m { color: #8A8A8A; }
+.c::before { content: '⏺ '; color: #F5F5F5; }
+ol { list-style: none; margin: 8px 0 12px 22px; }
+ol li { color: #F5F5F5; } ol li span { color: #8A8A8A; display: inline-block; width: 32px; }
+.go { margin-top: 4px; } .go strong { background: #F5F5F5; color: #000; padding: 1px 7px; font-weight: 500; }
+.cur { display: inline-block; width: 10px; height: 20px; background: #F5F5F5; vertical-align: -4px; }
+</style></head><body><div class="frame">
+  <div class="top"><span class="mark">curos</span><span class="label">Vibe Coder Starter Kit</span></div>
+  <div class="term">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">~/todo-app — claude</span></div>
+    <div class="body">
+      <div class="you"><b>&gt;</b>I want a simple to-do app</div>
+      <p class="c">Using <span class="m">project-kickoff</span>. Spec saved to docs/SPEC.md. Here's the plan:</p>
+      <ol>
+        <li><span>1.</span>Set up the project and a save point</li>
+        <li><span>2.</span>Show a list of tasks</li>
+        <li><span>3.</span>Add a new task</li>
+        <li><span>4.</span>Tick a task as done</li>
+        <li><span>5.</span>Delete a task</li>
+        <li><span>6.</span>Keep tasks after a page reload</li>
+      </ol>
+      <p class="m">Plan saved to docs/PLAN.md. No code written yet.</p>
+      <p class="go">Say <strong>go</strong> to build step 1.</p>
+      <p style="margin-top:14px"><span class="m">&gt; </span><span class="cur"></span></p>
+    </div>
+  </div>
+</div></body></html>
