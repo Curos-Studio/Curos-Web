@@ -1,42 +1,18 @@
 ---
-import { site, footerCols, legalLinks } from '../data/site';
-import Logo from './Logo.astro';
+import Split from './Split.astro';
+import { site } from '../data/products';
+const year = new Date().getFullYear();
 ---
-<footer class="footer section-dark">
-  <div class="footer-cta">
-    <h2 class="cta-title">Built by Curos, a non-profit.</h2>
-    <p class="cta-sub">
-      Curos exists to make sure powerful AI stays accountable to people, not profit. Ichnus is how
-      that mission reaches you.
-    </p>
-  </div>
-
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <Logo />
-        <p class="footer-blurb">{site.org} is a non-profit AI organization building {site.name} to serve people, not shareholders.</p>
-      </div>
-
-      {footerCols.map((col) => (
-        <div class="footer-col">
-          <h4>{col.heading}</h4>
-          <ul>
-            {col.links.map((link) => (
-              <li><a href={link.href}>{link.label}</a></li>
-            ))}
-          </ul>
-        </div>
-      ))}
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top" data-reveal>
+      <Split as="p" by="char" class="site-footer__brand" text={site.domain} />
+      <ul class="site-footer__links">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+      </ul>
     </div>
-
-    <div class="footer-bottom">
-      <p class="footer-copy">© {site.year} {site.org}. curos.space</p>
-      <nav class="footer-legal" aria-label="Legal">
-        {legalLinks.map((link) => (
-          <a href={link.href}>{link.label}</a>
-        ))}
-      </nav>
-    </div>
+    <p class="site-footer__bottom">© {year} {site.name}. Made with AI, for people building with AI.</p>
   </div>
 </footer>

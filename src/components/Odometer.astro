@@ -1,0 +1,27 @@
+---
+// Rolling-digit number. Screen readers get the plain value.
+interface Props {
+  value: string;
+  class?: string;
+}
+const { value, class: cls } = Astro.props;
+const strip = [...'01234567890123456789'];
+let col = 0;
+---
+<span class:list={['odo', cls]}>
+  <span class="sr-only">{value}</span>
+  <span class="odo__vis" aria-hidden="true">
+    {[...value].map((c) =>
+      /\d/.test(c) ? (
+        <span class="odo__col">
+          <span class="odo__size">{c}</span>
+          <span class="odo__strip" style={`--d:${10 + Number(c)};--i:${col++}`}>
+            {strip.map((s) => <span>{s}</span>)}
+          </span>
+        </span>
+      ) : (
+        <span>{c}</span>
+      ),
+    )}
+  </span>
+</span>

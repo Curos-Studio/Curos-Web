@@ -1,0 +1,321 @@
+/* =========================================================
+   Motion layer
+   - Hidden "before" states only apply under html.motion, which is set
+     only when JS runs AND prefers-reduced-motion is not "reduce".
+   - Only transform / opacity / clip-path are animated.
+   ========================================================= */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* expo out */
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  interpolate-size: allow-keywords;
+}
+
+/* ---------- Split text (masked words / letters) ---------- */
+.split .w {
+  display: inline-block;
+  vertical-align: top;
+  /* generous mask so the text stroke and descenders never clip */
+  clip-path: inset(-0.3em -0.15em -0.18em -0.15em);
+}
+.split .w__i {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+.split[data-split='char'] .w {
+  clip-path: inset(-0.3em -0.05em -0.18em -0.05em);
+}
+
+/* ---------- Rolling digits ---------- */
+.odo__vis {
+  --h: 1.1em;
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: var(--h);
+}
+.odo__vis > span {
+  display: block;
+  height: var(--h);
+}
+.odo__col {
+  position: relative;
+  /* clip vertically only (so wider digits can pass while rolling) and
+     keep the hidden part of the strip out of the page's scroll height */
+  overflow-x: visible;
+  overflow-y: clip;
+}
+.odo__size {
+  visibility: hidden;
+}
+.odo__strip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% 0;
+  transform: translateY(calc(var(--d) * var(--h) * -1));
+}
+.odo__strip > span {
+  display: block;
+  height: var(--h);
+}
+
+/* ---------- Button label roll ---------- */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+.roll__a,
+.roll__b {
+  display: block;
+}
+.roll__b {
+  position: absolute;
+  inset: 100% 0 auto 0;
+}
+
+/* ---------- FAQ open / close ---------- */
+.faq__item::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.55s var(--ease-out),
+    content-visibility 0.55s allow-discrete;
+}
+.faq__item[open]::details-content {
+  block-size: auto;
+}
+.faq__icon::after {
+  transition: transform 0.45s var(--ease-out);
+}
+.faq__item[open] .faq__icon::after {
+  display: block !important;
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   Everything below only runs with motion allowed
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hover transitions */
+  .btn {
+    transition:
+      background-color 0.35s var(--ease-out),
+      color 0.35s var(--ease-out),
+      transform 0.5s var(--ease-out);
+  }
+  .roll__a,
+  .roll__b {
+    transition: transform 0.55s var(--ease-in-out);
+  }
+  .btn:hover .roll__a,
+  .btn:hover .roll__b,
+  .btn:focus-visible .roll__a,
+  .btn:focus-visible .roll__b {
+    transform: translateY(-100%);
+  }
+  .site-nav a,
+  .wordmark,
+  .faq__item summary,
+  .inline-link,
+  .site-footer__links a {
+    transition: color 0.3s var(--ease-out);
+  }
+  .kit,
+  .step,
+  .faq__item {
+    transition: background-color 0.45s var(--ease-out);
+  }
+  .kit:hover {
+    background: var(--surface-2);
+  }
+  .kit--best:hover {
+    background: #222;
+  }
+  .step:hover {
+    background: var(--surface-2);
+  }
+  .kit__bullets li::before {
+    transition: transform 0.45s var(--ease-out), background-color 0.45s var(--ease-out);
+  }
+  .kit:hover .kit__bullets li::before {
+    transform: rotate(45deg);
+    background: var(--text);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ----- Page load: header + hero ----- */
+  .motion .site-header__inner > * {
+    animation: fade-down 0.9s var(--ease-out) both;
+  }
+  .motion .site-nav {
+    animation-delay: 0.1s;
+  }
+
+  .motion .hero .split .w__i {
+    animation: rise 1.1s var(--ease-out) both;
+    animation-delay: calc(0.08s + var(--i) * 0.065s);
+  }
+  .motion .hero__sub .w__i {
+    animation-delay: calc(0.45s + var(--i) * 0.09s);
+  }
+  .motion .hero [data-load] {
+    animation: fade-up 1s var(--ease-out) both;
+    animation-delay: calc(0.65s + var(--n, 0) * 0.08s);
+  }
+
+  /* ----- Scroll reveals ----- */
+  .motion [data-reveal] .split .w__i {
+    transform: translate3d(0, 115%, 0) rotate(4deg);
+    transform-origin: left bottom;
+    transition: transform 1.05s var(--ease-out);
+    transition-delay: calc(var(--i) * 0.045s);
+  }
+  .motion [data-reveal].is-in .split .w__i {
+    transform: none;
+  }
+
+  .motion [data-reveal] [data-fade] {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 0.9s var(--ease-out);
+    transition-delay: calc(0.15s + var(--n, 0) * 0.08s);
+  }
+  .motion [data-reveal].is-in [data-fade] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Staggered card curtains (kits, steps) */
+  .motion [data-reveal] [data-card] {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.1s var(--ease-in-out);
+    transition-delay: calc(var(--n, 0) * 0.09s);
+  }
+  .motion [data-reveal].is-in [data-card] {
+    clip-path: inset(0 0 0 0);
+  }
+  .motion [data-reveal] [data-card] > * {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 0.9s var(--ease-out);
+    transition-delay: calc(0.35s + var(--n, 0) * 0.09s);
+  }
+  .motion [data-reveal].is-in [data-card] > * {
+    opacity: 1;
+    transform: none;
+  }
+  /* keep the absolutely positioned label anchored while it fades */
+  .motion [data-reveal] [data-card] > .kit__label {
+    transform: translate3d(0, -100%, 0);
+  }
+  .motion [data-reveal].is-in [data-card] > .kit__label {
+    transform: none;
+  }
+
+  /* Rolling digits */
+  .motion [data-reveal] .odo__strip {
+    transform: translateY(0);
+    transition: transform 1.5s var(--ease-out);
+    transition-delay: calc(0.4s + var(--n, 0) * 0.09s + var(--i) * 0.12s);
+  }
+  .motion [data-reveal].is-in .odo__strip {
+    transform: translateY(calc(var(--d) * var(--h) * -1));
+  }
+
+  /* How-it-works progress bar */
+  .motion .steps__bar::after {
+    transform: scaleX(0);
+    transition: transform 1.6s var(--ease-in-out) 0.2s;
+  }
+  .motion [data-reveal].is-in .steps__bar::after {
+    transform: scaleX(1);
+  }
+  @supports (animation-timeline: view()) {
+    .motion .steps__bar::after {
+      transition: none;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 45%;
+    }
+  }
+
+  /* FAQ items slide in */
+  .motion [data-reveal] .faq__item {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 0.9s var(--ease-out),
+      background-color 0.45s var(--ease-out);
+    transition-delay: calc(var(--n, 0) * 0.08s), calc(var(--n, 0) * 0.08s), 0s;
+  }
+  .motion [data-reveal].is-in .faq__item {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Footer wordmark: letters rise one by one */
+  .motion .site-footer [data-reveal] .split .w__i {
+    transform: translate3d(0, 110%, 0);
+    transition: transform 1.2s var(--ease-out);
+    transition-delay: calc(var(--i) * 0.035s);
+  }
+  .motion .site-footer [data-reveal].is-in .split .w__i {
+    transform: none;
+  }
+
+}
+
+@keyframes rise {
+  from {
+    transform: translate3d(0, 115%, 0) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__item::details-content {
+    transition: none;
+  }
+}

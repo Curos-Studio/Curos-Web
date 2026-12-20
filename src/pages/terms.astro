@@ -1,0 +1,40 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/products';
+---
+<Legal title="Terms" description="The terms for buying and using Curos kits." updated="20 December 2026">
+  <h2>The short version</h2>
+  <p>You buy a kit once, you can use it in as many of your own projects as you like, and you get free updates to that kit. Please do not resell or share the kit files themselves.</p>
+
+  <h2>Who we are</h2>
+  <p>These terms cover {site.domain} and the digital kits sold by {site.name} ("we", "us"). You can reach us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+  <h2>Buying a kit</h2>
+  <p>Kits are sold and delivered through Gumroad, which handles payment, tax and the download link. By buying, you also agree to Gumroad's terms. Prices are shown in US dollars and are one-time payments, not subscriptions.</p>
+
+  <h2>Your licence</h2>
+  <p>When you buy a kit you get a personal, non-transferable licence to:</p>
+  <ul>
+    <li>use the skills, templates and workflows in any number of your own projects, including commercial ones;</li>
+    <li>change them to suit your projects;</li>
+    <li>keep using the version you bought forever.</li>
+  </ul>
+  <p>You may not resell, redistribute, share or publish the kit files, in original or modified form, as a product, template pack or free download.</p>
+
+  <h2>Updates</h2>
+  <p>When we improve a kit, you get the new version free through your Gumroad library. Builder Bundle buyers also get any kits we add to the bundle later.</p>
+
+  <h2>Refunds</h2>
+  <p>If a kit is not right for you, email us within 14 days of purchase and we will refund you in full. No forms, no fuss.</p>
+
+  <h2>No guarantees</h2>
+  <p>Kits help AI tools like Claude Code work better, but AI output can still be wrong. You are responsible for reviewing, testing and securing anything you build and ship. Kits are provided "as is", and to the extent the law allows, we are not liable for any loss arising from their use.</p>
+
+  <h2>Third-party tools</h2>
+  <p>Kits are designed for Claude Code and other third-party services. We are not affiliated with, or endorsed by, Anthropic or any other provider mentioned in the kits. Your use of those tools is governed by their own terms.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms from time to time. The date at the top shows the latest version.</p>
+
+  <p>— {site.name}</p>
+</Legal>

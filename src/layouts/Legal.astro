@@ -1,0 +1,82 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+
+const { title, description, updated } = Astro.props;
+---
+<Base title={title} description={description}>
+  <article class="legal">
+    <header class="legal__head">
+      <div class="container">
+        <p class="eyebrow">Last updated {updated}</p>
+        <h1>{title}</h1>
+      </div>
+    </header>
+    <div class="container">
+      <div class="legal__body">
+        <slot />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal__head {
+    padding-block: clamp(64px, 10vw, 136px) clamp(40px, 6vw, 72px);
+  }
+  .legal__head .container {
+    display: grid;
+    gap: 20px;
+  }
+  .legal__body {
+    max-width: 720px;
+    padding-bottom: var(--section-y);
+    color: var(--muted);
+  }
+  .legal__body :global(h2) {
+    color: var(--text);
+    font-size: clamp(24px, 2.4vw, 32px);
+    margin: 56px 0 16px;
+  }
+  .legal__body :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal__body :global(p),
+  .legal__body :global(ul) {
+    margin-bottom: 16px;
+  }
+  .legal__body :global(ul) {
+    display: grid;
+    gap: 8px;
+  }
+  .legal__body :global(li) {
+    position: relative;
+    padding-left: 20px;
+  }
+  .legal__body :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    background: var(--muted);
+  }
+  .legal__body :global(a) {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .legal__body :global(a:hover) {
+    color: var(--muted);
+  }
+  .legal__body :global(strong) {
+    color: var(--text);
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+// Splits text into masked words (or letters) at build time, so motion
+// needs no JS to set up and there is no flash or layout shift.
+interface Props {
+  text: string;
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
+  by?: 'word' | 'char';
+  class?: string;
+  id?: string;
+  delay?: number; // index offset for staggering
+}
+
+const { text, as: Tag = 'span', by = 'word', class: cls, id, delay = 0 } = Astro.props;
+const words: string[] = text.split(' ');
+let n = delay;
+---
+<Tag class:list={['split', cls]} id={id} data-split={by}>
+  {by === 'char' ? (
+    <>
+      <span class="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {words.map((w, wi) => (
+          <>
+            <span class="w">{[...w].map((c) => <span class="w__i" style={`--i:${n++}`}>{c}</span>)}</span>
+            {wi < words.length - 1 ? ' ' : ''}
+          </>
+        ))}
+      </span>
+    </>
+  ) : (
+    words.map((w, wi) => (
+      <>
+        <span class="w"><span class="w__i" style={`--i:${n++}`}>{w}</span></span>
+        {wi < words.length - 1 ? ' ' : ''}
+      </>
+    ))
+  )}
+</Tag>

@@ -1,79 +1,64 @@
 ---
 import '../styles/global.css';
-import Nav from '../components/Nav.astro';
+import '../styles/motion.css';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site } from '../data/products';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
 }
 
-const { title, description } = Astro.props;
-const fullTitle = title === 'Home' ? `${site.org} — AI research and ${site.name}, built as a non-profit` : `${title} — ${site.org}`;
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/og.png', site.url).href;
 ---
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{fullTitle}</title>
-  <meta name="description" content={description ?? 'Ichnus is a free AI assistant built by Curos, a non-profit AI organization. No shareholders, no ads — just useful, honest AI.'}>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%231B1A17' d='M20 40c-3 0-5.5-2.6-5.5-6s2.5-6 5.5-6c1 0 2 .3 2.8.8C24.3 25 27.8 22 32 22s7.7 3 9.2 6.8c.8-.5 1.8-.8 2.8-.8 3 0 5.5 2.6 5.5 6s-2.5 6-5.5 6c-1 0-2-.3-2.8-.8C39.7 39 36.2 42 32 42s-7.7-3-9.2-6.8c-.8.5-1.8.8-2.8.8z'/%3E%3C/svg%3E">
-  <script is:inline>
-    (function () {
-      var stored = localStorage.getItem('theme');
-      if (stored !== 'light') document.documentElement.setAttribute('data-theme', 'dark');
-    })();
-  </script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <Nav />
-  <main id="main">
-    <slot />
-  </main>
-  <Footer />
-  <script>
-    const navEl = document.querySelector('.nav');
-    const navToggle = document.getElementById('nav-toggle');
-    const navLinks = document.getElementById('nav-links');
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#000000" />
 
-    if (navToggle && navEl && navLinks) {
-      navToggle.addEventListener('click', function () {
-        const isOpen = navEl.classList.toggle('is-open');
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-      navLinks.addEventListener('click', function (e) {
-        const target = e.target as HTMLElement;
-        if (target.tagName === 'A') {
-          navEl.classList.remove('is-open');
-          navToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    const themeToggle = document.getElementById('theme-toggle');
-    if (themeToggle) {
-      const syncPressed = () => {
-        themeToggle.setAttribute('aria-pressed', String(document.documentElement.getAttribute('data-theme') === 'dark'));
-      };
-      syncPressed();
-      themeToggle.addEventListener('click', function () {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const nextDark = !isDark;
-        if (nextDark) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          localStorage.setItem('theme', 'dark');
-        } else {
-          document.documentElement.removeAttribute('data-theme');
-          localStorage.setItem('theme', 'light');
-        }
-        syncPressed();
-        document.dispatchEvent(new CustomEvent('curos:theme-change', { detail: { dark: nextDark } }));
-      });
-    }
-  </script>
-</body>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href="/fonts/ApfelGrotezk-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
 </html>

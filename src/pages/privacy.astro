@@ -1,0 +1,31 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/products';
+---
+<Legal title="Privacy" description="How Curos handles your data. Short version: as little as possible." updated="20 December 2026">
+  <h2>The short version</h2>
+  <p>We collect as little as possible. No tracking scripts, no analytics cookies, no ads. We never sell your data.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Purchase details</strong>, if you buy a kit. Gumroad processes your payment and shares your name, email and order details with us so we can deliver the kit and handle support or refunds. We never see your card details.</li>
+    <li><strong>Emails you send us</strong>, so we can reply.</li>
+  </ul>
+
+  <h2>What we do not collect</h2>
+  <p>This website does not use cookies, analytics or tracking pixels. Our hosting provider may keep standard server logs (such as IP address and browser type) for security and reliability.</p>
+
+  <h2>Who processes your data</h2>
+  <ul>
+    <li>Gumroad, for payments and downloads.</li>
+    <li>Our hosting provider, to serve this website.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <p>You can email <a href={`mailto:${site.email}`}>{site.email}</a> at any time to see, correct or delete the data we hold about you.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we will update the date at the top of this page.</p>
+
+  <p>— {site.name}</p>
+</Legal>

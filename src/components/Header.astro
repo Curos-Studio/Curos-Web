@@ -1,0 +1,21 @@
+---
+const isHome = Astro.url.pathname === '/';
+const base = isHome ? '' : '/';
+const links = [
+  { href: `${base}#kits`, label: 'Kits' },
+  { href: `${base}#how`, label: 'How it works' },
+  { href: `${base}#faq`, label: 'FAQ' },
+];
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="/" aria-label="curos, home">curos</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

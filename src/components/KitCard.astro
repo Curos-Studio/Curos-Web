@@ -1,0 +1,108 @@
+---
+import Odometer from './Odometer.astro';
+import Roll from './Roll.astro';
+import type { Product } from '../data/products';
+
+interface Props {
+  product: Product;
+  index?: number;
+}
+
+const { product, index = 0 } = Astro.props;
+const id = product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<article class:list={['kit', { 'kit--best': product.bestValue }]} aria-labelledby={`${id}-name`} data-card style={`--n:${index}`}>
+  {product.bestValue && <p class="kit__label">Best value</p>}
+  <h3 id={`${id}-name`}>{product.name}</h3>
+  <p class="kit__promise">{product.promise}</p>
+  <ul class="kit__bullets">
+    {product.bullets.map((b) => <li>{b}</li>)}
+  </ul>
+  <div class="kit__buy">
+    <p class="kit__price display">
+      <Odometer value={`$${product.price}`} />
+      <span class="kit__once">one-time</span>
+    </p>
+    <a
+      class:list={['btn', product.bestValue ? 'btn--primary' : 'btn--dark']}
+      href={product.gumroadUrl}
+      rel="noopener"
+      aria-label={`Buy ${product.name} for $${product.price}`}
+      data-magnetic
+    ><Roll text="Buy" /></a>
+  </div>
+</article>
+
+<style>
+  .kit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    background: var(--surface);
+    padding: clamp(24px, 2.4vw, 32px);
+    padding-top: clamp(48px, 4vw, 56px);
+  }
+  .kit--best {
+    background: var(--surface-2);
+  }
+  .kit__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--accent);
+    color: #000;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+  }
+  .kit__promise {
+    color: var(--text);
+  }
+  .kit__bullets {
+    display: grid;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin-bottom: 8px;
+  }
+  .kit__bullets li {
+    position: relative;
+    padding-left: 20px;
+  }
+  .kit__bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    background: var(--muted);
+  }
+  .kit__buy {
+    margin-top: auto;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 8px;
+  }
+  .kit__price {
+    font-size: clamp(40px, 4vw, 52px);
+  }
+  .kit__once {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+    -webkit-text-stroke: 0;
+  }
+  .kit .btn {
+    min-width: 96px;
+  }
+</style>

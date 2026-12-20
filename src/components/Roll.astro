@@ -1,0 +1,8 @@
+---
+// Button label that rolls up to a duplicate on hover.
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+<span class="roll"><span class="roll__a">{text}</span><span class="roll__b" aria-hidden="true">{text}</span></span>
