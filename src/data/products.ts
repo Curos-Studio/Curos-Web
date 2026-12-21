@@ -14,6 +14,18 @@ export interface Product {
 
 export const products: Product[] = [
   {
+    name: 'Money Reset 2027',
+    promise: 'Your whole year in money, in one spreadsheet.',
+    bullets: [
+      'Dashboard, budget, debt payoff and 52-week challenge',
+      'Spending heatmap of all 365 days',
+      'Excel and Google Sheets, rupee and dollar editions',
+    ],
+    price: 9,
+    gumroadUrl: 'https://curosspace.gumroad.com/l/money-reset',
+    available: true,
+  },
+  {
     name: 'Vibe Coder Starter Kit',
     promise: 'Claude builds your app without breaking it.',
     bullets: [
