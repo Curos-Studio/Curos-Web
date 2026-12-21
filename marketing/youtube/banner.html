@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../starter-kit/base.css"><style>
+/* YouTube banner: 2560x1440. Safe area on every device: centred 1546x423 (x 507-2053, y 508.5-931.5). */
+.canvas { position: relative; width: 2560px; height: 1440px; background: #000; overflow: hidden; }
+.safe { position: absolute; left: 507px; top: 508.5px; width: 1546px; height: 423px; }
+.copy { position: absolute; left: 48px; top: 52px; bottom: 52px; width: 860px; display: flex; flex-direction: column; justify-content: space-between; }
+.h { font-size: 100px; }
+.row { display: flex; gap: 12px; align-items: center; }
+.url { background: #F5F5F5; color: #000; padding: 12px 20px; font-size: 28px; font-weight: 500; }
+.cats { font-size: 28px; color: #8A8A8A; margin-left: 16px; }
+/* Block mosaic: 3 rows x 135px, runs past the right edge (visible on TV/desktop, cropped on phones) */
+.mosaic { position: absolute; left: 1460px; top: 508.5px; display: grid;
+  grid-template-columns: repeat(8, 135px); grid-template-rows: repeat(3, 135px); gap: 9px; }
+.mosaic div { background: #111; }
+.mosaic .b { background: #1A1A1A; } .mosaic .w { background: #F5F5F5; } .mosaic .e { background: transparent; }
+.mosaic .w2 { grid-column: span 2; }
+.dbg .safe { outline: 3px solid red; z-index: 9; }
+</style></head><body><div class="canvas">
+  <div class="mosaic" aria-hidden="true">
+    <div class="b w2"></div><div class="e"></div><div class="w"></div><div class="b"></div><div></div><div class="b w2"></div>
+    <div class="e"></div><div></div><div class="b w2"></div><div class="e"></div><div></div><div class="b"></div><div class="e"></div>
+    <div></div><div class="w"></div><div class="b"></div><div class="e"></div><div class="b w2"></div><div></div><div class="b"></div>
+  </div>
+  <div class="safe">
+    <div class="copy">
+      <h1 class="h">Tools for people who get things done.</h1>
+      <div class="row"><span class="url">curos.space</span><span class="cats">Templates · Kits · Guides · Workflows</span></div>
+    </div>
+  </div>
+</div></body></html>
