@@ -14,6 +14,18 @@ export interface Product {
 
 export const products: Product[] = [
   {
+    name: 'Reset Pack 2027',
+    promise: 'Money, studies and body. Three spreadsheets to run your whole year.',
+    bullets: [
+      'Money Reset: budget, spending heatmap, 52-week challenge',
+      'Study Reset: grades, attendance, deadlines, CGPA planner',
+      'Body Reset: workouts, PRs, weight and daily habits',
+    ],
+    price: 9,
+    gumroadUrl: 'https://curosspace.gumroad.com/l/reset-pack',
+    available: true,
+  },
+  {
     name: 'Money Reset 2027',
     promise: 'Your whole year in money, in one spreadsheet.',
     bullets: [
