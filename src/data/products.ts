@@ -14,6 +14,18 @@ export interface Product {
 
 export const products: Product[] = [
   {
+    name: 'Still',
+    promise: '30 quiet gradient wallpapers for iPhone.',
+    bullets: [
+      'Five series: Horizon, Halo, Fold, Pane and Drift',
+      'Full iPhone Pro Max resolution, smooth with no stripes',
+      'Calm at the top, so your clock stays easy to read',
+    ],
+    price: 3,
+    gumroadUrl: 'https://curosspace.gumroad.com/l/still',
+    available: true,
+  },
+  {
     name: 'Reset Pack 2027',
     promise: 'Money, studies and body. Three spreadsheets to run your whole year.',
     bullets: [
